@@ -115,3 +115,5 @@ mvn -Dtest=HelloWorldControllerTest test
 - This project currently uses Java 21.
 - The default application port is 8080.
 - Never commit API keys, credentials or other secrets to GitHub.
+
+GitHub webhook integration tested successfully.
