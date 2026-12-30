@@ -1,53 +1,117 @@
-# Spring Boot 3.x Hello World
+# Artificial Intelligence Journey – Step 2
 
-**A simple Spring Boot 3.x app to send hello world message to a user**
+## Spring Boot Microservice with Docker, GitHub, Jenkins and AI
 
-> **Note:** **Spring Boot 3.x** requires **Java 17** as a minimum version. Make sure you are using Java 17 or beyond for Spring Boot 3.x projects.
+A practical project demonstrating how to develop, containerise and automate the deployment of a Spring Boot microservice, with AI-powered pipeline analysis as a future enhancement.
 
-## How to Run Application
+## Technology Stack
 
-**Start the application using any of the commands mentioned below**
+- Java 21
+- Spring Boot 3.5.8
+- Spring Web
+- Spring AI
+- Maven
+- Docker
+- Git and GitHub
+- Jenkins (CI/CD – planned)
+- AWS (deployment – planned)
 
-> **Note:** First two commands need to run inside the root folder of this project i.e. inside the **spring-boot-3-hello-world** folder
+## REST API
 
+### Welcome Endpoint
 
-- **Using maven** <br/>``` mvn spring-boot:run```
+**HTTP Method:** GET
 
+**Endpoint:**
+```text
+http://localhost:8080/welcome
+```
 
-- **From jar file**
-  Create a jar file using '**mvn clean install**' command and then execute
-  <br/>```java -jar target/spring-boot-3-hello-world-1.0.0-SNAPSHOT.jar```
+**Response:**
+```text
+WELCOME TO THE WORLD OF AI
+```
 
+## How to Run the Application
 
-- **Directly from IDE**
-  <br/>```Right click on HelloWorldApplication.java and click on 'Run' option```
-  <br/><br/>
+### Using Maven
 
-> **Note:** By default spring boot application starts on port number 8080. If port 8080 is occupied in your system then you can change the port number by uncommenting and updating the **server.port** property inside the **application.properties** file that is available inside the **src > main > resources** folder.
+Run from the project root:
 
-<br/>
+```bash
+mvn spring-boot:run
+```
 
-**Send an HTTP GET request to '/hello' endpoint using any of the two methods**
+### Using the executable JAR
 
-- **Browser or REST client**
-  <br/>```http://localhost:8080/hello```
+Build the application:
 
+```bash
+mvn clean package
+```
 
-- **cURL**
-  <br/>```curl --request GET 'http://localhost:8080/hello'```
+Run:
 
+```bash
+java -jar target/app.jar
+```
 
-## How to Run Unit Test Cases
+### Using IntelliJ IDEA
 
-**Run the test cases using any of the commands mentioned below**
+Right-click `HelloWorldApplication.java` and select **Run**.
 
-> **Note:** These commands need to run inside the root folder of this project i.e. inside the **spring-boot-3-hello-world** folder
+## Docker Containerisation
 
-- **To run all the test cases**
-  <br/>```mvn test```
+### Build Docker image
 
+```bash
+docker build -t springai-step2-app:v1 .
+```
 
-- **To run a particular test class**
-  <br/>```mvn -Dtest=HelloWorldControllerTest test```
-  <br/>or
-  <br/>```mvn -Dtest=HelloWorldApplicationTests test```
+### Run Docker container
+
+```bash
+docker run -d -p 8080:8080 --name springai-container springai-step2-app:v1
+```
+
+### Check running containers
+
+```bash
+docker ps
+```
+
+### View application logs
+
+```bash
+docker logs springai-container
+```
+
+## Running Unit Tests
+
+Run all tests:
+
+```bash
+mvn test
+```
+
+Run a particular test class:
+
+```bash
+mvn -Dtest=HelloWorldControllerTest test
+```
+
+## Project Roadmap
+
+1. Spring Boot microservice development – Completed
+2. Docker image creation and containerisation – Completed
+3. GitHub source-code integration – In progress
+4. Jenkins CI/CD pipeline – Planned
+5. AWS deployment – Planned
+6. AI-powered code review and pipeline failure analysis – Planned
+
+## Important Notes
+
+- Spring Boot 3.x requires Java 17 or later.
+- This project currently uses Java 21.
+- The default application port is 8080.
+- Never commit API keys, credentials or other secrets to GitHub.
