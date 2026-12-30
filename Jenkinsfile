@@ -1,7 +1,21 @@
+
 pipeline {
     agent any
 
+    tools {
+        jdk 'JDK-21'
+        maven 'Maven-3.9.9'
+    }
+
     stages {
+
+        stage('Verify Tools') {
+            steps {
+                echo 'Checking Java and Maven installation'
+                bat 'java -version'
+                bat 'mvn -version'
+            }
+        }
 
         stage('Checkout') {
             steps {
@@ -35,7 +49,6 @@ pipeline {
         success {
             echo 'CI pipeline completed successfully!'
         }
-
         failure {
             echo 'CI pipeline failed. Please check the console output.'
         }
