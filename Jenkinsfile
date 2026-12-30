@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -14,7 +15,7 @@ pipeline {
 
         stage('Verify Tools') {
             steps {
-                echo 'Checking Java and Maven installation'
+                echo 'Checking Java, Maven and Docker'
                 bat 'java -version'
                 bat 'mvn -version'
                 bat 'docker --version'
@@ -23,21 +24,21 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Checking out latest source code from GitHub'
+                echo 'Checking out source code from GitHub'
                 checkout scm
             }
         }
 
         stage('Build and Test') {
             steps {
-                echo 'Building Spring Boot application and running tests'
+                echo 'Building application and running tests'
                 bat 'mvn clean verify'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building AI-enabled Spring Boot Docker image'
+                echo 'Building Spring Boot Docker image'
                 bat 'docker build -t springboot-microservice:%BUILD_NUMBER% .'
             }
         }
@@ -51,9 +52,9 @@ pipeline {
 
         stage('Run AI-enabled Docker Container') {
             steps {
-                echo 'Starting Spring Boot container with OpenAI credentials'
+                echo 'Starting AI-enabled Spring Boot container'
 
-                // Remove the previous container if it exists
+                // Remove previous container if it exists
                 bat 'docker rm -f springboot-ai-demo >NUL 2>&1 || exit /b 0'
 
                 withCredentials([
@@ -62,7 +63,9 @@ pipeline {
                         variable: 'OPENAI_API_KEY'
                     )
                 ]) {
-                    bat 'docker run -d --name springboot-ai-demo -p 8080:8080 -e OPENAI_API_KEY springboot-microservice:%BUILD_NUMBER%'
+                    bat '''
+                        docker run -d --name springboot-ai-demo -p 8080:8080 -e OPENAI_API_KEY springboot-microservice:%BUILD_NUMBER%
+                    '''
                 }
             }
         }
@@ -71,10 +74,11 @@ pipeline {
             steps {
                 echo 'Testing /welcome endpoint'
 
-                bat 'timeout /t 15 /nobreak'
+                bat 'powershell -NoProfile -Command "Start-Sleep -Seconds 15"'
 
                 bat '''
-                    powershell -NoProfile -Command "$r = Invoke-WebRequest -Uri 'http://localhost:8080/welcome'; if ($r.StatusCode -ne 200) { throw 'Welcome endpoint failed' }; Write-Output $r.Content"
+                    curl.exe -f http://localhost:8080/welcome
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
